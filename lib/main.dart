@@ -1,38 +1,79 @@
 import 'package:flutter/material.dart';
-import 'package:my_first_fluuter/widgets/soal_1.dart';
-import 'package:my_first_fluuter/widgets/soal_10.dart';
-import 'package:my_first_fluuter/widgets/soal_11.dart';
-import 'package:my_first_fluuter/widgets/soal_12.dart';
-import 'package:my_first_fluuter/widgets/soal_13.dart';
-import 'package:my_first_fluuter/widgets/soal_14.dart';
-import 'package:my_first_fluuter/widgets/soal_15.dart';
-import 'package:my_first_fluuter/widgets/soal_16.dart';
-import 'package:my_first_fluuter/widgets/soal_17.dart';
-import 'package:my_first_fluuter/widgets/soal_18.dart';
-import 'package:my_first_fluuter/widgets/soal_19.dart';
-import 'package:my_first_fluuter/widgets/soal_2.dart';
-import 'package:my_first_fluuter/widgets/soal_20.dart';
-import 'package:my_first_fluuter/widgets/soal_21.dart';
-import 'package:my_first_fluuter/widgets/soal_22.dart';
-import 'package:my_first_fluuter/widgets/soal_23.dart';
-import 'package:my_first_fluuter/widgets/soal_24.dart';
-import 'package:my_first_fluuter/widgets/soal_3.dart';
-import 'package:my_first_fluuter/widgets/soal_4.dart';
-import 'package:my_first_fluuter/widgets/soal_5.dart';
-import 'package:my_first_fluuter/widgets/soal_6.dart';
-import 'package:my_first_fluuter/widgets/soal_7.dart';
-import 'package:my_first_fluuter/widgets/soal_8.dart';
-import 'package:my_first_fluuter/widgets/soal_9.dart';
 
 void main(List<String> args) {
   runApp(MyKisah());
 }
 
-class MyKisah extends StatelessWidget {
-  const MyKisah({super.key});
+// Stateless -> tampilan static -> tidak terjadi perubahan state pada screen
+// Stateful -> tampilan yang bisa dynamic (terjadi perubahan state pada screen)
+
+class MyKisah extends StatefulWidget {
+  MyKisah({super.key});
+
+  @override
+  State<MyKisah> createState() => _MyKisahState();
+}
+
+class _MyKisahState extends State<MyKisah> {
+  int counter = 0;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(debugShowCheckedModeBanner: false, home: Soal24());
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text('Counter APPS ', style: TextStyle(color: Colors.white)),
+          centerTitle: true,
+          backgroundColor: Colors.blue,
+        ),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text("$counter", style: TextStyle(fontSize: 50)),
+              SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      counter--;
+                      print(counter);
+                      setState(() {});
+                    },
+                    style: ButtonStyle(
+                      shape: WidgetStatePropertyAll(
+                        RoundedRectangleBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                        ),
+                      ),
+                      backgroundColor: WidgetStatePropertyAll(Colors.blue),
+                    ),
+                    child: Icon(Icons.remove, color: Colors.white),
+                  ),
+                  ElevatedButton(
+                    onPressed: () {
+                      counter++;
+                      print(counter);
+                      setState(() {});
+                    },
+                    style: ButtonStyle(
+                      shape: WidgetStatePropertyAll(
+                        RoundedRectangleBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                        ),
+                      ),
+                      backgroundColor: WidgetStatePropertyAll(Colors.blue),
+                    ),
+                    child: Icon(Icons.add, color: Colors.white),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
