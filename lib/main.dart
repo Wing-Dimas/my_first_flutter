@@ -4,74 +4,57 @@ void main(List<String> args) {
   runApp(MyKisah());
 }
 
-// Stateless -> tampilan static -> tidak terjadi perubahan state pada screen
-// Stateful -> tampilan yang bisa dynamic (terjadi perubahan state pada screen)
-
-class MyKisah extends StatefulWidget {
-  MyKisah({super.key});
-
-  @override
-  State<MyKisah> createState() => _MyKisahState();
-}
-
-class _MyKisahState extends State<MyKisah> {
-  int counter = 0;
+class MyKisah extends StatelessWidget {
+  const MyKisah({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: Text('Counter APPS ', style: TextStyle(color: Colors.white)),
-          centerTitle: true,
-          backgroundColor: Colors.blue,
-        ),
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text("$counter", style: TextStyle(fontSize: 50)),
-              SizedBox(height: 20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
+    return MaterialApp(home: HomePage());
+  }
+}
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Dialog', style: TextStyle(color: Colors.white)),
+        centerTitle: true,
+        backgroundColor: Colors.blue,
+      ),
+      body: Center(
+        child: ElevatedButton(
+          style: ButtonStyle(
+            shape: WidgetStatePropertyAll(
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            ),
+            backgroundColor: WidgetStatePropertyAll(Colors.blue),
+          ),
+          onPressed: () {
+            showDialog(
+              context: context,
+              builder: (context) => AlertDialog(
+                title: Text('INI JUDUL'),
+                content: Text('Ini deksripsi dialog'),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                actions: [
                   ElevatedButton(
-                    onPressed: () {
-                      counter--;
-                      print(counter);
-                      setState(() {});
-                    },
-                    style: ButtonStyle(
-                      shape: WidgetStatePropertyAll(
-                        RoundedRectangleBorder(
-                          borderRadius: BorderRadius.all(Radius.circular(10)),
-                        ),
-                      ),
-                      backgroundColor: WidgetStatePropertyAll(Colors.blue),
-                    ),
-                    child: Icon(Icons.remove, color: Colors.white),
+                    onPressed: () => Navigator.pop(context),
+                    child: Text("Cancel"),
                   ),
                   ElevatedButton(
-                    onPressed: () {
-                      counter++;
-                      print(counter);
-                      setState(() {});
-                    },
-                    style: ButtonStyle(
-                      shape: WidgetStatePropertyAll(
-                        RoundedRectangleBorder(
-                          borderRadius: BorderRadius.all(Radius.circular(10)),
-                        ),
-                      ),
-                      backgroundColor: WidgetStatePropertyAll(Colors.blue),
-                    ),
-                    child: Icon(Icons.add, color: Colors.white),
+                    onPressed: () => Navigator.pop(context),
+                    child: Text("Ok"),
                   ),
                 ],
               ),
-            ],
-          ),
+            );
+          },
+          child: Text('Show Dialog', style: TextStyle(color: Colors.white)),
         ),
       ),
     );
