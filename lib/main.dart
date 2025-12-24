@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
 void main(List<String> args) {
   runApp(MyApp());
@@ -15,40 +14,55 @@ class MyApp extends StatelessWidget {
 }
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
-
   @override
   State<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
-  late TabController tabController = TabController(length: 4, vsync: this);
+class _HomePageState extends State<HomePage> {
+  final List<Map<String, dynamic>> data = [
+    {"judul": "Pilihan ke - 1", "data": 1},
+    {"judul": "Pilihan ke - 2", "data": 2},
+    {"judul": "Pilihan ke - 3", "data": 3},
+  ];
+
+  late int dataAwal;
+
+  @override
+  void initState() {
+    super.initState();
+    dataAwal = data[0]['data'];
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Whastapp", style: TextStyle(color: Colors.white)),
-        centerTitle: false,
-        backgroundColor: Colors.teal,
-        bottom: TabBar(
-          controller: tabController,
-          tabs: [
-            Tab(icon: Icon(Icons.camera_alt_outlined)),
-            Tab(text: "Chats"),
-            Tab(text: "Status"),
-            Tab(text: "Calls"),
-          ],
+      appBar: AppBar(title: Text("Dropdown")),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: DropdownButton<int>(
+            value: dataAwal,
+            dropdownColor: Colors.brown,
+            focusColor: Colors.amber,
+            style: TextStyle(color: Colors.black),
+            items: data
+                .map(
+                  (e) => DropdownMenuItem(
+                    value: e['data'] as int,
+                    child: Text(
+                      "${e['judul']}",
+                      style: TextStyle(fontSize: 20, color: Colors.black),
+                    ),
+                  ),
+                )
+                .toList(),
+            onChanged: (val) {
+              setState(() {
+                dataAwal = val!;
+              });
+            },
+          ),
         ),
-      ),
-      body: TabBarView(
-        controller: tabController,
-        children: [
-          Center(child: Text("Camera")),
-          Center(child: Text("Chats")),
-          Center(child: Text("Status")),
-          Center(child: Text("Calls")),
-        ],
       ),
     );
   }
