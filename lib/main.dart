@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 void main(List<String> args) {
@@ -14,55 +15,46 @@ class MyApp extends StatelessWidget {
 }
 
 class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
   @override
   State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
-  final List<Map<String, dynamic>> data = [
-    {"judul": "Pilihan ke - 1", "data": 1},
-    {"judul": "Pilihan ke - 2", "data": 2},
-    {"judul": "Pilihan ke - 3", "data": 3},
-  ];
+  late int currentIndex;
 
-  late int dataAwal;
+  List pages = [
+    Center(child: Text("Home")),
+    Center(child: Text("Settings")),
+    Center(child: Text("Profile")),
+  ];
 
   @override
   void initState() {
     super.initState();
-    dataAwal = data[0]['data'];
+    currentIndex = 0;
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Dropdown")),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: DropdownButton<int>(
-            value: dataAwal,
-            dropdownColor: Colors.brown,
-            focusColor: Colors.amber,
-            style: TextStyle(color: Colors.black),
-            items: data
-                .map(
-                  (e) => DropdownMenuItem(
-                    value: e['data'] as int,
-                    child: Text(
-                      "${e['judul']}",
-                      style: TextStyle(fontSize: 20, color: Colors.black),
-                    ),
-                  ),
-                )
-                .toList(),
-            onChanged: (val) {
-              setState(() {
-                dataAwal = val!;
-              });
-            },
+      appBar: AppBar(title: Text("BottomNavigationBar")),
+      body: pages[currentIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: Colors.blue,
+        selectedItemColor: Colors.white,
+        unselectedItemColor: Colors.grey[400],
+        currentIndex: currentIndex,
+        onTap: (index) => setState(() => currentIndex = index),
+        items: [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.settings),
+            label: "Settings",
           ),
-        ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
+        ],
       ),
     );
   }
