@@ -14,47 +14,62 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class HomePage extends StatefulWidget {
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
-
-  @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  late int currentIndex;
-
-  List pages = [
-    Center(child: Text("Home")),
-    Center(child: Text("Settings")),
-    Center(child: Text("Profile")),
-  ];
-
-  @override
-  void initState() {
-    super.initState();
-    currentIndex = 0;
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("BottomNavigationBar")),
-      body: pages[currentIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: Colors.blue,
-        selectedItemColor: Colors.white,
-        unselectedItemColor: Colors.grey[400],
-        currentIndex: currentIndex,
-        onTap: (index) => setState(() => currentIndex = index),
-        items: [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.settings),
-            label: "Settings",
-          ),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
-        ],
+      appBar: AppBar(title: Text("BottomSheet")),
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () {
+            showModalBottomSheet(
+              isDismissible: false,
+              backgroundColor: Colors.grey,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+              ),
+              context: context,
+              builder: (context) {
+                return Container(
+                  height: 200,
+                  child: Center(
+                    child: ListView(
+                      children: [
+                        ListTile(
+                          leading: Icon(Icons.add),
+                          title: Text("Add"),
+                          onTap: () {
+                            print("Add");
+                            Navigator.of(context).pop();
+                          },
+                        ),
+                        ListTile(
+                          leading: Icon(Icons.remove),
+                          title: Text("Remove"),
+                          onTap: () {
+                            print("Remove");
+                            Navigator.of(context).pop();
+                          },
+                        ),
+                        ListTile(
+                          leading: Icon(Icons.edit),
+                          title: Text("Edit"),
+                          onTap: () {
+                            print("Edit");
+                            Navigator.of(context).pop();
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            );
+          },
+          child: Text("Show BottomSheet"),
+        ),
       ),
     );
   }
