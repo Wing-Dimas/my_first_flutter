@@ -14,61 +14,36 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
   @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("BottomSheet")),
-      body: Center(
-        child: ElevatedButton(
-          onPressed: () {
-            showModalBottomSheet(
-              isDismissible: false,
-              backgroundColor: Colors.grey,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-              ),
-              context: context,
-              builder: (context) {
-                return Container(
-                  height: 200,
-                  child: Center(
-                    child: ListView(
-                      children: [
-                        ListTile(
-                          leading: Icon(Icons.add),
-                          title: Text("Add"),
-                          onTap: () {
-                            print("Add");
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        ListTile(
-                          leading: Icon(Icons.remove),
-                          title: Text("Remove"),
-                          onTap: () {
-                            print("Remove");
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        ListTile(
-                          leading: Icon(Icons.edit),
-                          title: Text("Edit"),
-                          onTap: () {
-                            print("Edit");
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                );
+      appBar: AppBar(title: Text("Drawer")),
+      body: Center(child: Text("Hello World")),
+      drawer: Drawer(
+        child: ListView(
+          children: [
+            DrawerHeader(child: Text("Hello")),
+            ListTile(
+              leading: Icon(CupertinoIcons.home),
+              title: Text("Home"),
+              onTap: () {
+                Navigator.pop(context);
               },
-            );
-          },
-          child: Text("Show BottomSheet"),
+            ),
+            ListTile(
+              leading: Icon(CupertinoIcons.profile_circled),
+              title: Text("Profile"),
+            ),
+            ListTile(leading: Icon(CupertinoIcons.mail), title: Text("Email")),
+          ],
         ),
       ),
     );
