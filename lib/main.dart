@@ -1,7 +1,6 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as myhttp;
+import 'package:http/http.dart' as http;
+import "dart:convert";
 
 void main(List<String> args) {
   runApp(MyApp());
@@ -24,61 +23,89 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  late int userId;
-  late int id;
-  late String title;
-  late bool completed;
+  TextEditingController nameC = TextEditingController();
+  TextEditingController emailC = TextEditingController();
+  TextEditingController ageC = TextEditingController();
+  TextEditingController cityC = TextEditingController();
 
-  @override
-  void initState() {
-    userId = 0;
-    id = 0;
-    title = "";
-    completed = false;
-    // TODO: implement initState
-    super.initState();
-  }
+  late String hasilReposponse = "Belum ada data";
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text("HTTP GET")),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text("USER ID : $userId", style: TextStyle(fontSize: 20)),
-            Text("ID : $id", style: TextStyle(fontSize: 20)),
-            Text("TITLE: $title", style: TextStyle(fontSize: 20)),
-            Text("COMPLETED: $completed", style: TextStyle(fontSize: 20)),
-            SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: () async {
-                var res = await myhttp.get(
-                  Uri.parse("https://jsonplaceholder.typicode.com/todos"),
-                );
-
-                if (res.statusCode == 200) {
-                  // berhail get data
-                  print("berhasil get data ${res.body}");
-                  var data = jsonDecode(res.body);
-                  setState(() {
-                    userId = int.parse(data[0]["userId"].toString());
-                    id = int.parse(data[0]["id"].toString());
-                    title = data[0]["title"].toString();
-                    completed = data[0]["userId"].toString() == true;
-                  });
-                } else {
-                  setState(() {
-                    print("ERROR : ${res.statusCode}");
-                  });
-                  // tidak berhasil get data
-                }
-              },
-              child: Text("GetData"),
+      body: ListView(
+        padding: EdgeInsets.all(10),
+        children: [
+          TextField(
+            controller: nameC,
+            autocorrect: false,
+            keyboardType: TextInputType.text,
+            decoration: InputDecoration(
+              border: OutlineInputBorder(),
+              labelText: "name",
             ),
-          ],
-        ),
+          ),
+          SizedBox(height: 10),
+          TextField(
+            controller: emailC,
+            autocorrect: false,
+            keyboardType: TextInputType.emailAddress,
+            decoration: InputDecoration(
+              border: OutlineInputBorder(),
+              labelText: "email",
+            ),
+          ),
+          SizedBox(height: 10),
+          TextField(
+            controller: ageC,
+            autocorrect: false,
+            keyboardType: TextInputType.number,
+            decoration: InputDecoration(
+              border: OutlineInputBorder(),
+              labelText: "age",
+            ),
+          ),
+          SizedBox(height: 10),
+          TextField(
+            controller: cityC,
+            autocorrect: false,
+            keyboardType: TextInputType.text,
+            decoration: InputDecoration(
+              border: OutlineInputBorder(),
+              labelText: "city",
+            ),
+          ),
+          SizedBox(height: 15),
+          ElevatedButton(
+            onPressed: () async {
+              var res = await http.post(
+                Uri.parse("https://rest-api-dummy.vercel.app/users"),
+                headers: {
+                  "Content-Type":
+                      "application/json", // Wajib jika mengirim JSON
+                },
+                body: jsonEncode({
+                  "name": nameC.text,
+                  "email": emailC.text,
+                  "age": int.parse(ageC.text),
+                  "city": cityC.text,
+                }),
+              );
+
+              Map<String, dynamic> data =
+                  jsonDecode(res.body) as Map<String, dynamic>;
+
+              setState(() {
+                hasilReposponse = "${data["data"]["name"]}";
+              });
+            },
+            child: Text("Submit"),
+          ),
+          Divider(color: Colors.black),
+          SizedBox(height: 10),
+          Text(hasilReposponse),
+        ],
       ),
     );
   }
