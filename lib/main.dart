@@ -79,8 +79,8 @@ class _HomePageState extends State<HomePage> {
           SizedBox(height: 15),
           ElevatedButton(
             onPressed: () async {
-              var res = await http.post(
-                Uri.parse("https://rest-api-dummy.vercel.app/users"),
+              var res = await http.put(
+                Uri.parse("https://rest-api-dummy.vercel.app/users/1"),
                 headers: {
                   "Content-Type":
                       "application/json", // Wajib jika mengirim JSON
