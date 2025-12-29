@@ -23,88 +23,47 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  TextEditingController nameC = TextEditingController();
-  TextEditingController emailC = TextEditingController();
-  TextEditingController ageC = TextEditingController();
-  TextEditingController cityC = TextEditingController();
-
-  late String hasilReposponse = "Belum ada data";
+  String data = "belum ada data";
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("HTTP GET")),
+      appBar: AppBar(
+        title: Text("HTTP DELETE"),
+        actions: [
+          IconButton(
+            onPressed: () async {
+              var res = await http.get(
+                Uri.parse("https://rest-api-dummy.vercel.app/users/1"),
+              );
+              Map<String, dynamic> body = jsonDecode(res.body)["data"];
+              setState(() {
+                data = "NAMA: ${body["name"]} ";
+              });
+            },
+            icon: Icon(Icons.download),
+          ),
+        ],
+      ),
       body: ListView(
         padding: EdgeInsets.all(10),
         children: [
-          TextField(
-            controller: nameC,
-            autocorrect: false,
-            keyboardType: TextInputType.text,
-            decoration: InputDecoration(
-              border: OutlineInputBorder(),
-              labelText: "name",
-            ),
-          ),
-          SizedBox(height: 10),
-          TextField(
-            controller: emailC,
-            autocorrect: false,
-            keyboardType: TextInputType.emailAddress,
-            decoration: InputDecoration(
-              border: OutlineInputBorder(),
-              labelText: "email",
-            ),
-          ),
-          SizedBox(height: 10),
-          TextField(
-            controller: ageC,
-            autocorrect: false,
-            keyboardType: TextInputType.number,
-            decoration: InputDecoration(
-              border: OutlineInputBorder(),
-              labelText: "age",
-            ),
-          ),
-          SizedBox(height: 10),
-          TextField(
-            controller: cityC,
-            autocorrect: false,
-            keyboardType: TextInputType.text,
-            decoration: InputDecoration(
-              border: OutlineInputBorder(),
-              labelText: "city",
-            ),
-          ),
-          SizedBox(height: 15),
+          Text(data),
           ElevatedButton(
             onPressed: () async {
-              var res = await http.put(
-                Uri.parse("https://rest-api-dummy.vercel.app/users/1"),
-                headers: {
-                  "Content-Type":
-                      "application/json", // Wajib jika mengirim JSON
-                },
-                body: jsonEncode({
-                  "name": nameC.text,
-                  "email": emailC.text,
-                  "age": int.parse(ageC.text),
-                  "city": cityC.text,
-                }),
+              var res = await http.delete(
+                Uri.parse("https://rest-api-dummy.vercel.app/users/4"),
               );
-
-              Map<String, dynamic> data =
-                  jsonDecode(res.body) as Map<String, dynamic>;
-
-              setState(() {
-                hasilReposponse = "${data["data"]["name"]}";
-              });
+              print(res.statusCode);
+              // Map<String, dynamic> body = jsonDecode(res.body)["data"];
+              if (res.statusCode == 200) {
+                setState(() {
+                  data = "Berhasil menghapus data ";
+                });
+              }
             },
-            child: Text("Submit"),
+            child: Text("DELETE"),
           ),
-          Divider(color: Colors.black),
-          SizedBox(height: 10),
-          Text(hasilReposponse),
         ],
       ),
     );
