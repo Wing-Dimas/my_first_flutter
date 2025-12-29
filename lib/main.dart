@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:my_first_fluuter/models/user.dart';
 
 void main(List<String> args) {
   runApp(MyApp());
@@ -24,7 +25,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  List<Map<String, dynamic>> allUser = [];
+  List<UserModel> allUser = [];
 
   late Future myFuture;
 
@@ -38,7 +39,7 @@ class _HomePageState extends State<HomePage> {
 
       List data = (jsonDecode(res.body) as Map<String, dynamic>)["data"];
       data.forEach((item) {
-        allUser.add(item);
+        allUser.add(UserModel.fromJson(item));
       });
       print(allUser);
     } catch (e) {
@@ -69,8 +70,8 @@ class _HomePageState extends State<HomePage> {
               itemCount: allUser.length,
               itemBuilder: (context, index) => ListTile(
                 leading: CircleAvatar(backgroundColor: Colors.amber),
-                title: Text(allUser[index]["name"]),
-                subtitle: Text(allUser[index]['email']),
+                title: Text(allUser[index].name),
+                subtitle: Text(allUser[index].email),
               ),
             );
           }
